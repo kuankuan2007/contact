@@ -1,6 +1,11 @@
 <template>
   <div>
-    <k-small-button type="button" class="qrcode-button" @click.stop="show" :title="$t('string.ele-title.qrcode')">
+    <k-small-button
+      type="button"
+      class="qrcode-button"
+      @click.stop="show"
+      :title="$t('string.ele-title.qrcode')"
+    >
       <k-icon id="qrcode" />
     </k-small-button>
     <k-dialog ref="dialogRef">
@@ -8,8 +13,10 @@
         <k-qrcode-raw :data="data" class="qrcode-image" />
         <div class="qrcode-text-box">
           <div class="qrcode-text-title">{{ title }}</div>
-          <div class="qrcode-text-data" v-if="text"><span>:</span>
-            <div class="qrcode-text">{{ text }}</div><k-copy :content="text" />
+          <div class="qrcode-text-data" v-if="text">
+            <span>:</span>
+            <div class="qrcode-text">{{ text }}</div>
+            <k-copy :content="text" />
           </div>
         </div>
       </div>
@@ -48,7 +55,6 @@ defineExpose({
   flex-direction: column;
   padding: 1em;
 
-
   .qrcode-image {
     border-radius: 1em;
     overflow: hidden;
@@ -76,7 +82,6 @@ defineExpose({
       display: flex;
       align-items: center;
       gap: 0.5em;
-
     }
   }
 }

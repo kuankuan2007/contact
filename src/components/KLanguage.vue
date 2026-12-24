@@ -1,12 +1,18 @@
 <template>
-  <k-folding-list :data="i18nInstance.languageList" class="language" :class="{ 'first-load': firstLoad }"
-    v-model:active="languageValue">
+  <k-folding-list
+    :data="i18nInstance.languageList"
+    class="language"
+    :class="{ 'first-load': firstLoad }"
+    v-model:active="languageValue"
+  >
     <template #title>
       <div class="button">
         <k-icon id="language" />
         <div class="language-text">Language</div>
         <div class="current-language-box">
-          <div class="current-language">{{ i18nInstance.languageName(i18nInstance.language.value).value }}</div>
+          <div class="current-language">
+            {{ i18nInstance.languageName(i18nInstance.language.value).value }}
+          </div>
         </div>
       </div>
     </template>
@@ -21,30 +27,26 @@ defineProps<{
 }>();
 const languageValue = computed({
   get: () => {
-    return i18nInstance.settingLanguage.value
-  }, set: (value) => {
-    i18nInstance.language.value = value
-  }
-})
+    return i18nInstance.settingLanguage.value;
+  },
+  set: (value) => {
+    i18nInstance.language.value = value;
+  },
+});
 </script>
 <style scoped lang="scss">
 @use '@/styles/theme' as *;
-;
-
-
 
 .language {
   position: fixed;
   top: 1em;
   right: 1em;
 
-
   &.first-load {
     right: 50%;
     transform: translate(50%, 0) scale(1.1);
     pointer-events: none;
   }
-
 }
 
 .button {

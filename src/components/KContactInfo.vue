@@ -1,24 +1,45 @@
 <template>
-  <div class="contact-info-main" :class="{
-    'disable-transition': diableTransition
-  }">
-    <div class="contact-info-group-list" :style="{
-      transform: `translate(-${activeGroup * 100}%,0)`
-    }" ref="contactInfoGroupList">
-      <div class="contact-info-group-item" v-for="(group, index) in toScrollArray(groupedContactInfoList)"
-        :key="group.name" :class="{ active: index === activeGroup }" :inert="index !== activeGroup">
+  <div
+    class="contact-info-main"
+    :class="{
+      'disable-transition': diableTransition,
+    }"
+  >
+    <div
+      class="contact-info-group-list"
+      :style="{
+        transform: `translate(-${activeGroup * 100}%,0)`,
+      }"
+      ref="contactInfoGroupList"
+    >
+      <div
+        class="contact-info-group-item"
+        v-for="(group, index) in toScrollArray(groupedContactInfoList)"
+        :key="group.name"
+        :class="{ active: index === activeGroup }"
+        :inert="index !== activeGroup"
+      >
         <k-contact-way-group :data="group.data" />
       </div>
     </div>
     <div class="choice-button">
       <button class="left-button" @click="prev"><k-icon id="left" /></button>
       <div class="group-name-list-box">
-        <div class="group-name-list" :style="{
-          transform: `translate(-${activeGroup * 100}%,0)`
-        }" ref="groupNameList">
-          <div class="group-name-item" :class="{ active: index === activeGroup }"
-            v-for="(group, index) in toScrollArray(groupedContactInfoList)" :key="group.name">{{
-              $t(`contact-group.${group.name}`) }}</div>
+        <div
+          class="group-name-list"
+          :style="{
+            transform: `translate(-${activeGroup * 100}%,0)`,
+          }"
+          ref="groupNameList"
+        >
+          <div
+            class="group-name-item"
+            :class="{ active: index === activeGroup }"
+            v-for="(group, index) in toScrollArray(groupedContactInfoList)"
+            :key="group.name"
+          >
+            {{ $t(`contact-group.${group.name}`) }}
+          </div>
         </div>
       </div>
       <button class="right-button" @click="next"><k-icon id="right" /></button>
@@ -29,23 +50,38 @@
 import { groupedContactInfoList } from '@/scripts/contact';
 import KContactWayGroup from './KContactWayGroup.vue';
 import KIcon from './KIcon.vue';
-const groupName = defineModel<string>('group')
+const groupName = defineModel<string>('group');
 const activeGroup = ref<number>(1);
 
-watch(() => groupName.value, (newValue) => {
-  const index = groupedContactInfoList.findIndex(i => i.name === newValue)
-  if (index === -1) {
-    groupName.value = groupedContactInfoList[0]!.name
-    return;
+watch(
+  () => groupName.value,
+  (newValue) => {
+    const index = groupedContactInfoList.findIndex((i) => i.name === newValue);
+    if (index === -1) {
+      groupName.value = groupedContactInfoList[0]!.name;
+      return;
+    }
+    activeGroup.value = index + 1;
+  },
+  { immediate: true }
+);
+watch(
+  () => activeGroup.value,
+  (newValue) => {
+    if (newValue === 0 || newValue === groupedContactInfoList.length + 1) {
+      return;
+    }
+    if (newValue < 0) {
+      activeGroup.value = 1;
+      return;
+    }
+    if (newValue > groupedContactInfoList.length + 1) {
+      activeGroup.value = groupedContactInfoList.length;
+      return;
+    }
+    groupName.value = groupedContactInfoList[newValue - 1]?.name;
   }
-  activeGroup.value = index + 1;
-}, { immediate: true })
-watch(() => activeGroup.value, (newValue) => {
-  if (newValue === 0 || newValue === groupedContactInfoList.length + 1) { return }
-  if (newValue < 0) { activeGroup.value = 1; return }
-  if (newValue > groupedContactInfoList.length + 1) { activeGroup.value = groupedContactInfoList.length; return }
-  groupName.value = groupedContactInfoList[newValue - 1]?.name
-})
+);
 
 const diableTransition = ref<boolean>(false);
 const groupNameList = useTemplateRef<HTMLDivElement>('groupNameList');
@@ -55,12 +91,12 @@ function disableTransitionTemporarily() {
 
   return () => {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    groupNameList.value?.clientLeft
+    groupNameList.value?.clientLeft;
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    contactInfoGroupList.value?.clientLeft
+    contactInfoGroupList.value?.clientLeft;
 
     diableTransition.value = false;
-  }
+  };
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function toScrollArray<T extends Array<any>>(arr: T) {
@@ -97,7 +133,6 @@ function prev() {
 </script>
 <style scoped lang="scss">
 @use '@/styles/theme' as *;
-;
 
 .contact-info-main {
   position: fixed;
@@ -198,8 +233,8 @@ function prev() {
     &:hover,
     &:focus {
       @include theme.use {
-        border-color: theme.mix("color","active-color", 10%);
-        color: theme.mix("color","active-color", 10%);
+        border-color: theme.mix('color', 'active-color', 10%);
+        color: theme.mix('color', 'active-color', 10%);
       }
     }
   }
@@ -215,11 +250,9 @@ function prev() {
       display: flex;
       overflow: visible;
 
-
       @include motion.transition(transform 0.5s ease);
 
       @include disable-transition;
-
 
       .group-name-item {
         flex: 0 0 auto;

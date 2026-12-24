@@ -18,8 +18,8 @@ onMounted(() => {
   setTimeout(() => {
     firstLoad.value = false;
   }, 1000);
-})
-const showDebug = ref(false)
+});
+const showDebug = ref(false);
 </script>
 <style scoped lang="scss">
 .menu {

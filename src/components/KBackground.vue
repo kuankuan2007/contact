@@ -13,7 +13,6 @@ import furrySvg from '@/assets/furry-mask.svg?raw';
 </script>
 <style scoped lang="scss">
 @use '@/styles/theme' as *;
-;
 
 .background {
   pointer-events: none;

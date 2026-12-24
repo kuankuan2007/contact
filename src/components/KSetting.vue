@@ -1,7 +1,10 @@
 <template>
-  <div class="k-setting" :class="{
-    active: isActive
-  }">
+  <div
+    class="k-setting"
+    :class="{
+      active: isActive,
+    }"
+  >
     <div class="setting-item-box">
       <k-folding-list :data="devicesData" v-model:active="nowEnv.device">
         <template #title>
@@ -23,11 +26,15 @@
               {{ $t(`settings.platforms.${nowEnv.platform}`) }}
             </div>
           </div>
-
         </template>
       </k-folding-list>
     </div>
-    <div class="button" tabindex="0" @mouseenter="($event.currentTarget as HTMLElement)?.focus()" @click="onButtonClick">
+    <div
+      class="button"
+      tabindex="0"
+      @mouseenter="($event.currentTarget as HTMLElement)?.focus()"
+      @click="onButtonClick"
+    >
       <k-icon id="setting" />
       <div class="setting-title-box">
         <div class="setting-title">{{ $t('settings.string.settings') }}</div>
@@ -43,15 +50,15 @@ const DEBUG_CLICK_GAP = 2000;
 const DEBUG_CLICK_NUM = 3;
 
 const isActive = ref(false);
-const emit = defineEmits<{ showDebug: [] }>()
-const clickHistory: number[] = []
+const emit = defineEmits<{ showDebug: [] }>();
+const clickHistory: number[] = [];
 function onButtonClick() {
   while (clickHistory.length && clickHistory[0]! < Date.now() - DEBUG_CLICK_GAP) {
-    clickHistory.shift()
+    clickHistory.shift();
   }
-  clickHistory.push(Date.now())
+  clickHistory.push(Date.now());
   if (clickHistory.length >= DEBUG_CLICK_NUM) {
-    emit('showDebug')
+    emit('showDebug');
   }
 }
 </script>
@@ -64,7 +71,6 @@ function onButtonClick() {
   flex-direction: column;
   align-items: end;
   row-gap: 0.5em;
-
 }
 
 .platform-title,

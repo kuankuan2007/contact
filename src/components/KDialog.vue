@@ -24,7 +24,6 @@ defineExpose({
 <style scoped lang="scss">
 @use '@/styles/theme.scss' as *;
 
-
 dialog {
   border: none;
   outline: none;
@@ -54,7 +53,6 @@ dialog {
   z-index: 1;
 
   .closs-button {
-
     &:hover,
     &:active,
     &:focus {

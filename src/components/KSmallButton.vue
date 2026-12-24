@@ -3,11 +3,9 @@
     <slot />
   </button>
 </template>
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 <style scoped lang="scss">
-@use "@/styles/theme.scss" as *;
+@use '@/styles/theme.scss' as *;
 .small-button {
   cursor: pointer;
   color: inherit;
@@ -32,7 +30,6 @@
   @include motion.transition(color 0.3s, opacity 0.3s);
 
   @include theme.use {
-
     &:hover {
       color: theme.get('active-color');
     }

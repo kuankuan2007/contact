@@ -5,8 +5,13 @@
         <td class="way-name">{{ $t(`contact.${i.name}`) }}</td>
         <td>
           <div class="way-data-list">
-            <k-contact-way :info="j" class="way-data" :title="$t(`contact.${i.name}`)" v-for="j in i.data"
-              :key="j.main" />
+            <k-contact-way
+              :info="j"
+              class="way-data"
+              :title="$t(`contact.${i.name}`)"
+              v-for="j in i.data"
+              :key="j.main"
+            />
           </div>
         </td>
       </tr>
@@ -24,7 +29,6 @@ defineProps<{ data: ContactInfoList }>();
   border-collapse: separate;
 
   .contact-way {
-
     td {
       vertical-align: middle;
     }
@@ -42,7 +46,6 @@ defineProps<{ data: ContactInfoList }>();
       display: flex;
       flex-direction: column;
       text-align: left;
-
     }
   }
 }

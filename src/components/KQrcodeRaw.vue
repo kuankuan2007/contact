@@ -11,14 +11,18 @@ const imageSrc = ref<string>('');
 const qrcodeImpage = useTemplateRef<HTMLImageElement>('qrcodeImpage');
 const size = computedSizeRef(qrcodeImpage);
 watch(
-  () => ({data:props.data, width:size.value.width}),
+  () => ({ data: props.data, width: size.value.width }),
   (data) => {
-    qrcode.toDataURL(data.data, {
-      width: data.width,
-      margin: 2,
-    }, (_err, url) => {
-      imageSrc.value = url;
-    });
+    qrcode.toDataURL(
+      data.data,
+      {
+        width: data.width,
+        margin: 2,
+      },
+      (_err, url) => {
+        imageSrc.value = url;
+      }
+    );
   },
   { immediate: true }
 );

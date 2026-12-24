@@ -1,7 +1,8 @@
 <template>
   <div class="copy-cmp">
-    <k-small-button type="button" class="copy-button" @click.stop="copy" :title="$t(buttonTitle)"><k-icon
-        :id="id" /></k-small-button>
+    <k-small-button type="button" class="copy-button" @click.stop="copy" :title="$t(buttonTitle)"
+      ><k-icon :id="id"
+    /></k-small-button>
   </div>
 </template>
 <script setup lang="ts">
@@ -18,19 +19,23 @@ const emit = defineEmits<{
 }>();
 const showSuccess = ref(false);
 
-watch(showSuccess, (newVal) => {
-  if (newVal) {
-    emit('show-success:change', true);
-  } else {
-    emit('show-success:change', false);
-  }
-}, { immediate: true });
+watch(
+  showSuccess,
+  (newVal) => {
+    if (newVal) {
+      emit('show-success:change', true);
+    } else {
+      emit('show-success:change', false);
+    }
+  },
+  { immediate: true }
+);
 const id = computed(() => {
   return showSuccess.value ? 'tick' : 'copy';
-})
+});
 const buttonTitle = computed(() => {
   return showSuccess.value ? 'string.ele-title.copied' : 'string.ele-title.copy';
-})
+});
 let lastTimeout: number;
 function copy() {
   if (!props.content) return;
@@ -42,8 +47,7 @@ function copy() {
       textarea.value = props.content;
       textarea.select();
     }
-  }
-  catch (err) {
+  } catch (err) {
     emitEvent(i18nInstance.tRef('string.message.copy-failed'), 'warn');
     throw err;
   }

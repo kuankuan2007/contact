@@ -1,11 +1,15 @@
 <template>
   <button class="theme-button clear" @click="changeToNextTheme">
-    <k-icon :id="{
-      auto: 'os-follow',
-      light: 'light',
-      dark: 'night',
-    }[themeValue]!
-      " class="theme-button-icon" />
+    <k-icon
+      :id="
+        {
+          auto: 'os-follow',
+          light: 'light',
+          dark: 'night',
+        }[themeValue]!
+      "
+      class="theme-button-icon"
+    />
   </button>
 </template>
 <script setup lang="ts">
@@ -18,7 +22,6 @@ function changeToNextTheme() {
 </script>
 <style scoped lang="scss">
 @use '@/styles/theme' as *;
-;
 
 button.theme-button {
   position: fixed;

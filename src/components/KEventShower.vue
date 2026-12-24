@@ -1,7 +1,10 @@
 <template>
-  <div class="event-shower" :class="{
-    'first-load': firstLoad
-  }">
+  <div
+    class="event-shower"
+    :class="{
+      'first-load': firstLoad,
+    }"
+  >
     <div class="event-list">
       <transition-group tag="div" name="event-list">
         <div class="event-item-box" v-for="event in showingEvents" :key="event.id">
@@ -15,11 +18,16 @@
   </div>
 </template>
 <script setup lang="ts">
-import { KAppEvent, registerEventHandler, unregisterEventHandler, type EventLevel } from '@/scripts/event';
+import {
+  KAppEvent,
+  registerEventHandler,
+  unregisterEventHandler,
+  type EventLevel,
+} from '@/scripts/event';
 import KIcon from './KIcon.vue';
 
 defineProps<{
-  firstLoad: boolean
+  firstLoad: boolean;
 }>();
 const EVENT_SHOWING_TIME = 3000;
 
@@ -39,16 +47,14 @@ function eventHander(event: KAppEvent) {
 }
 
 onMounted(() => {
-  registerEventHandler(eventHander)
-})
+  registerEventHandler(eventHander);
+});
 onUnmounted(() => {
-  unregisterEventHandler(eventHander)
-})
-
+  unregisterEventHandler(eventHander);
+});
 </script>
 <style scoped lang="scss">
 @use '@/styles/theme' as *;
-;
 
 .event-shower {
   position: fixed;
@@ -58,8 +64,6 @@ onUnmounted(() => {
   @include motion.transition(transform 0.5s ease);
   display: flex;
   justify-content: center;
-
-
 
   .event-list {
     position: relative;
