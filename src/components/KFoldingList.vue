@@ -34,17 +34,19 @@ const active = defineModel<string>('active');
   border: 0.1em solid transparent;
   border-radius: 1.5em;
   transform-origin: top center;
-  @include motion.transition(right 0.3s, transform 0.3s);
+  @include motion.transition(right 0.3s, transform 0.3s, opacity 0.3s);
   overflow: hidden;
-  backdrop-filter: blur(0.2em);
+  backdrop-filter: blur(0.1em);
+  opacity: 0.6;
   @include theme.use {
     border-color: theme.get('color');
-    background: rgba(theme.get('background'), 0.8);
+    background: rgba(theme.get('background'), 0.1);
   }
 
   &:hover,
   &:focus-within {
     border-radius: 1.5em;
+    opacity: 1;
 
     & .fold-box {
       grid-template-rows: 1fr;
@@ -52,6 +54,7 @@ const active = defineModel<string>('active');
   }
 
   .select-title {
+    outline: none;
     padding: 0.3em 1em;
   }
 }

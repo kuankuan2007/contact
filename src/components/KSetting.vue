@@ -35,7 +35,7 @@
       @mouseenter="($event.currentTarget as HTMLElement)?.focus()"
       @click="onButtonClick"
     >
-      <k-icon id="setting" />
+      <k-icon id="setting" class="setting-button-icon" />
       <div class="setting-title-box">
         <div class="setting-title">{{ $t('settings.string.settings') }}</div>
       </div>
@@ -85,6 +85,14 @@ function onButtonClick() {
   gap: 0.3em;
   cursor: default;
   outline: 0;
+
+  .setting-button-icon {
+    opacity: 0.6;
+    .k-setting:focus-within &,
+    .k-setting.active & {
+      opacity: 1;
+    }
+  }
 
   .setting-title-box {
     overflow: hidden;

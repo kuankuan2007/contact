@@ -45,6 +45,7 @@ const languageValue = computed({
   &.first-load {
     right: 50%;
     transform: translate(50%, 0) scale(1.1);
+    opacity: 1;
     pointer-events: none;
   }
 }

@@ -187,6 +187,7 @@ function prev() {
   position: relative;
   backdrop-filter: blur(0.1em);
   opacity: 0.5;
+  overflow: hidden;
   @include motion.transition(opacity 0.3s);
   &:hover,
   &:focus-within {
@@ -201,41 +202,50 @@ function prev() {
   button {
     background: transparent;
     outline: none;
-    border: solid 0.1em transparent;
-    border-radius: 99999px;
+    border: none;
     cursor: pointer;
-    width: 1.5em;
-    height: 1.5em;
+    width: 2em;
+    height: 2em;
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 0;
-    padding: 0;
     font-size: 1em;
     position: absolute;
     top: 50%;
     transform: translate(0, -50%);
     z-index: 1;
-    @include motion.transition(color 0.3s, border-color 0.3s);
+    @include motion.transition(color 0.3s, border-color 0.3s, transform 0.3s);
 
     &.left-button {
-      left: 0;
+      left: -0.25em;
+      transform-origin: right center;
     }
 
     &.right-button {
-      right: 0;
+      right: -0.25em;
+      transform-origin: left center;
     }
 
     @include theme.use {
       color: theme.get('color');
     }
-
+    &:focus,
     &:hover,
-    &:focus {
+    &:active {
       @include theme.use {
-        border-color: theme.mix('color', 'active-color', 10%);
         color: theme.mix('color', 'active-color', 10%);
       }
+    }
+
+    &:hover {
+      transform: translate(0, -50%) scale(1.15);
+    }
+    &:focus {
+      transform: translate(0, -50%) scale(1.05);
+    }
+    &:active {
+      transform: translate(0, -50%) scale(0.9);
     }
   }
 
